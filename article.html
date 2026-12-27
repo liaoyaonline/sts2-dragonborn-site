@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《龙裔 Dragonborn》v0.6.8 → v0.9.2 更新全回顾 — 龙裔宣传站</title>
+  <meta name="description" content="龙裔 Dragonborn 从 v0.6.8 到 v0.9.2 的完整更新回顾：财宝堆、职业卡重构、财宝卡重设计与红龙军团背景、联机修复，以及共同开发者 zib11 带来的 2D 骨骼立绘动画与吐息特效。">
+  <meta property="og:title" content="《龙裔 Dragonborn》v0.6.8 → v0.9.2 更新全回顾">
+  <meta property="og:image" content="https://liaoyaonline.github.io/sts2-dragonborn-site/images/cover.png">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="index.html"><img src="images/icon.png" alt="龙裔图标"><span>龙裔 <em>Dragonborn</em></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单">☰</button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html#features">三形态</a>
+      <a href="index.html#treasure">财宝卡</a>
+      <a href="index.html#updates">更新回顾</a>
+      <a href="index.html#creator">共同开发者</a>
+      <a href="article.html">专栏文章</a>
+      <a class="btn btn-sm btn-primary" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858114081" target="_blank" rel="noopener">Steam 工坊</a>
+    </nav>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="btn btn-sm btn-ghost back-home" href="index.html">← 返回宣传首页</a>
+  <header class="article-head">
+    <span class="eyebrow">更新全回顾 · v0.6.8 → v0.9.2</span>
+    <h1>《龙裔 Dragonborn》v0.6.8 → v0.9.2 更新全回顾：财宝卡重做、2D 骨骼立绘动画，还有新伙伴 zib11</h1>
+    <div class="article-meta">
+      <span>龙裔 Dragonborn</span><span class="dot">·</span>
+      <span>Steam 工坊 v0.9.1 / 主分支 v0.9.2</span><span class="dot">·</span>
+      <span>共同开发者 zib11</span>
+    </div>
+  </header>
+
+  <article class="article-body">
+<p><img class="zoomable" loading="lazy" alt="龙裔 Dragonborn v0.6.8 → v0.9.2 更新回顾" src="images/cover.png" /></p>
+<p>大家好，这里是《杀戮尖塔 2》角色 Mod「龙裔 Dragonborn」的作者。</p>
+<p>距离上一次在专栏里和大家见面已经过去了一段时间。这段时间里，龙裔从 v0.6.8 一路更新到了 v0.9.1（当前 Steam 创意工坊版本），并且刚刚在主分支合并了 <strong>v0.9.2</strong> 的视觉大更新。这次专栏主要聊两件事：</p>
+<ol>
+<li><strong>从 v0.6.8 到现在的改动</strong>：财宝堆、职业卡重构、龙炎体系、财宝卡重设计与重做卡面、双版本兼容、联机修复……按版本阶段帮你完整回顾一遍；</li>
+<li><strong>新加入的共同开发者 zib11</strong>：他做了哪些工作，给龙裔带来了怎样的新表现。</li>
+</ol>
+<blockquote>
+<p>当前版本说明：Steam 创意工坊目前为 <strong>v0.9.1</strong>；<strong>v0.9.2</strong> 的改动已经合并进 GitHub 主分支，会在下一轮更新同步到创意工坊。</p>
+<p>Steam 创意工坊：<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858114081">龙裔 Dragonborn — 《杀戮尖塔 2》角色 Mod</a></p>
+<p>GitHub 仓库：<a href="https://github.com/liaoyaonline/sts2-liaoya-dragonborn">liaoyaonline/sts2-liaoya-dragonborn</a></p>
+<p>B 站介绍视频：https://www.bilibili.com/video/BV1XqUezREhx/?vd_source=c7781b09f5bacbf18fb30de61bd5557a</p>
+</blockquote>
+<hr />
+<h2>一、从 v0.6.8 到 v0.9.2：这一路更新了什么</h2>
+<p><img class="zoomable" loading="lazy" alt="PART 1 · 版本更新回顾" src="images/section-updates.png" /></p>
+<p>如果你在 v0.6.8 前后玩过龙裔，现在再打开游戏大概会有点认不出来：职业卡池已经重构扩充，财宝卡有了完整的怪物原画和各自的红龙军团背景，能力牌有了独立 Buff 图标，联机同步的问题也一条条修掉了；而最新的 v0.9.2 更是把三形态立绘升级成了会动的 2D 骨骼动画。</p>
+<p>先看一张更新路线图：</p>
+<p><img class="zoomable" loading="lazy" alt="更新路线图 v0.6.8 → v0.9.2" src="images/timeline.png" /></p>
+<p>下面按阶段展开说说。</p>
+<h3>v0.6.8：财宝堆上线（本次回顾的起点）</h3>
+<p>v0.6.8 是财宝流玩法成型的关键版本：</p>
+<ul>
+<li><strong>独立财宝堆</strong>：每场战斗开始时从「藏宝库」深拷贝一个独立财宝堆，战斗内的抽取、升级、消耗都不会影响藏宝库，下一场战斗会重新生成；战斗界面左下角新增财宝堆入口、数量角标和牌组式查看面板，为空或不足时会给出提示。</li>
+<li><strong>悬停预览</strong>：鼠标悬停怪物可以预览其对应的财宝卡，财宝卡升级会实际提升效果数值。</li>
+<li><strong>战斗内抽取走本场财宝堆</strong>：战斗中财宝卡的抽取、随机获取都改为从本场财宝堆结算。</li>
+<li>同期加入的还有龙炎体系与财宝流卡牌、三形态动作与台词语音，以及基础牌显示名改为「攻击」「防御」。</li>
+</ul>
+<h3>v0.7.0 – v0.7.9：职业卡重构与体系成型</h3>
+<p>这是龙裔变化最大的一段时期：</p>
+<ul>
+<li><strong>职业卡池重构（v0.7.0–v0.7.4）</strong>：非财宝职业卡从 46 张重构扩充为 70 张（后续随新卡补充到 74 张），逐卡重做名称、费用、稀有度、效果与升级数值；为全部职业卡绘制 640×480 独立卡图（<code>art/cards_v2/</code>，旧卡图保留作回退）。</li>
+<li><strong>龙炎体系合并</strong>：敌人身上只保留「灼烧」状态，「焚烧 / 爆裂 / 穿透」作为灼烧的强化属性，配套加入龙炎系列卡牌与「成神仪式」等终端能力。</li>
+<li><strong>临时血量</strong>：新增可吸收等量生命损失的临时血量，生命条右侧显示徽章。</li>
+<li><strong>界面与设置</strong>：主菜单「设置」下方新增「龙裔 mod 设置」，可开关卡牌音效与角色台词气泡特效。</li>
+<li><strong>「让火焰焚烧一切」（v0.7.5）</strong>：新增稀有技能牌，自带消耗，烧掉状态牌与诅咒牌，每烧掉 1 张抽 1 张牌；同版本还把 8 种效果与原版相似的能力改回原版状态图标，并重绘了火堆休息立绘、修复了火堆画面残留。</li>
+<li><strong>双版本兼容（v0.7.6–v0.7.7）</strong>：同时适配默认公开版 <strong>v0.111.1</strong> 与 Public-beta <strong>v0.115.0</strong>；跨版本 Hook 改为动态 Harmony 补丁，处理 <code>ModifyHpLostBeforeOsty</code> / <code>ModifyHpLostAfterOsty</code> / <code>AfterDeath</code> 等签名差异，修复了飞行受击异常、战斗卡住以及顶部财宝 HUD、扫尾与卡牌升级接口的兼容问题。</li>
+<li><strong>形态与难度（v0.7.8–v0.7.9）</strong>：阶段 2（红龙）调整为每回合 +1 能量、3 层飞行，攻击牌命中施加 2 层灼烧；红龙形态溢出的龙裔能量全部转化为格挡（取消每回合 3 点上限）；单人模式开放原版 <strong>A0–A10</strong> 难度选择面板（含 A10 双重 Boss）。</li>
+</ul>
+<p><img class="zoomable" loading="lazy" alt="龙裔三形态" src="images/three-stages.png" /></p>
+<h3>v0.8.0 – v0.8.4：新卡、新卡面与联机修复</h3>
+<ul>
+<li><strong>新增四张卡牌（v0.8.0）+ 专属卡面（v0.8.1）</strong>：焚焰壁垒、焚烬回生、龙焰洗礼、龙鳞保养。</li>
+</ul>
+<p><img class="zoomable" loading="lazy" alt="v0.8.0 新增卡牌与专属卡面" src="images/v080-new-cards.png" /></p>
+<ul>
+<li><strong>卡牌调整</strong>：「让火焰焚烧一切」补充了对状态牌与诅咒牌的处理；「飞龙在天」未变身前也可以获得飞行（未变身时仅本回合有效）；「龙息专精·焚烧」升级后费用变为 1 费。</li>
+<li><strong>重要改动：「索取财宝」合并</strong>：删除原纯获取财宝卡的「索取财宝」，将「夺宝打击」更名为「索取财宝」——0 费造成 6（升级 8）点伤害，并将敌方对应的财宝卡加入手牌，升级时该财宝卡也以升级状态加入。</li>
+<li><strong>Bug 修复（v0.8.0 / v0.8.2）</strong>：</li>
+<li>为龙裔补上与铁甲战士同结构的建筑师对话（含中英文台词），修复击败建筑师后无法进入胜利结算的问题；</li>
+<li>全量排查卡牌升级效果，补上「龙息专精·爆裂」（升级费用 2 → 1）与「龙息专精·穿透」（升级后后方敌人额外灼烧 1 → 2 层）；</li>
+<li>「火之君王」与「成神仪式」改为按「灼烧」词条减费，成神仪式第二阶段改为生成随机灼烧词条牌并修正描述；</li>
+<li>补齐残杀千足虫前/中/后三段怪物到对应财宝卡的映射，修复「索取财宝」无效及悬停不显示的问题。</li>
+<li><strong>联机修复（v0.8.3 / v0.8.4）</strong>：财宝堆初始化改读同步后的遗物数据，抽取改用游戏同步随机数；财宝能量、藏宝库与战斗财宝堆改为<strong>按玩家独立</strong>，每位玩家只读写自己的财宝状态，抽取财宝卡只从出牌者自己的财宝堆取牌。</li>
+</ul>
+<h3>v0.8.5 – v0.8.12：财宝卡面重绘与财宝卡重设计</h3>
+<p>这一段是财宝流的「换血」：</p>
+<ul>
+<li><strong>怪物原画升级（v0.8.5–v0.8.7）</strong>：114 张财宝卡改用对应怪物的完整战斗形象，不再只裁取图集里最大的一块；怪物身后的彩色渐变底板改为透明，并移除怪物插画上的彩色内框与四角装饰。</li>
+<li><strong>红龙军团背景（v0.8.8）</strong>：为这 114 张财宝卡绘制各自的红龙军团主题背景（<code>art/treasure_bg/&lt;怪物条目&gt;.png</code>，384×384），怪物原图作为独立上层原样叠回——不重画、不染色、不挪位；其余 13 张（无独立怪物图集或测试/弃用条目）继续使用 16 类主题备用卡图。</li>
+<li><strong>105 张财宝卡重设计（v0.8.9）</strong>：按对应怪物的机制特色重做效果与名称，保留原怪物名，仅把 <code>·</code> 后的后缀换成新设计名；类型分布攻击 52 张、技能 30 张、能力 23 张；22 张保留旧效果；全部 127 张稀有度按怪物阶级映射为普通 / 罕见 / 稀有；未引入新关键词。重设计的同时也落实了此前大家很关心的规则调整——<strong>财宝卡数值只叠加「龙之宝库」层数，不再叠加怪物阶级</strong>，怪物阶级只用于稀有度映射。</li>
+<li><strong>Buff 图标与灼烧修复（v0.8.10）</strong>：23 张财宝能力牌各自显示对应持续 Buff 图标（18 个复用效果一致的原版图标，5 个自制：时砂回潮、蜜藏炉心、潮湿仪轨、流水铸造、实验体复活）；修复财宝攻击牌不施加灼烧的问题——所有新旧财宝攻击牌每次命中按变身阶段施加 1 / 2 层灼烧，群体攻击按每个命中的敌人分别结算。</li>
+<li><strong>规则与说明修正（v0.8.11 / v0.8.12）</strong>：财宝能力有多张复制品时改为线性叠加，修复数值膨胀；移除 127 张财宝卡与 23 个能力 Buff 描述里的统一“数值加成”说明，改为只在「龙之宝库」与对应能力说明中注明：本加成适用于财宝卡上的伤害、格挡、灼烧、龙裔能量。</li>
+</ul>
+<p><img class="zoomable" loading="lazy" alt="龙之宝库卡面" src="images/cards/DRAGONBORN_DRAGON_VAULT.png" /></p>
+<p><img class="zoomable" loading="lazy" alt="让火焰焚烧一切卡面" src="images/cards/DRAGONBORN_INCINERATE_ALL.png" /></p>
+<blockquote>
+<p><strong>【实机截图占位 · 财宝卡面 1】</strong>
+建议截图：战斗中查看财宝卡（悬停怪物预览，或打开左下角财宝堆面板），展示 2–3 张不同怪物的财宝卡——怪物原图 + 红龙军团背景的运行时合成卡面。</p>
+<p><strong>【实机截图占位 · 财宝堆界面 2】</strong>
+建议截图：战斗界面左下角财宝堆入口与数量角标，以及打开后的牌组式财宝堆面板（最好能带上顶栏财宝能量与藏宝库图标）。</p>
+<p><strong>【实机截图占位 · 搜刮环节 3】</strong>
+建议截图：战斗结束后的搜刮界面，拾取财宝能量与用财宝能量购入本关卡怪物财宝卡的画面。</p>
+</blockquote>
+<h3>v0.9.0 – v0.9.1：强度调整与联机同步修复</h3>
+<ul>
+<li><strong>v0.9.0 强度评估调整</strong>：调整核心 31 张与次级/旧卡 19 张财宝卡，包括 9 张费用调整、9 张核心能力牌数值/触发条件重调，以及尖牙系、<code>THE_ARM</code>、<code>THE_BELL</code>、<code>THE_DREAMER</code>、<code>ARCHITECT</code>、<code>PAELS_LEGION</code>、<code>WINGS</code>、<code>VITAL</code>、<code>SIEGE</code> 等旧卡同步修正；费用分布调整为 0 费 81 张、1 费 34 张、2 费 11 张、3 费 1 张（2/3 费合计 9.45%）；同步 45 张变更财宝卡的中英文描述与 23 个财宝能力 Buff 说明。</li>
+<li><strong>v0.9.1 联机修复</strong>：财宝能力「活雾瘴气」的随机灼烧原先使用本机随机数（<code>Random.Shared</code>），会导致联机不同步；现已改为使用游戏同步随机数。</li>
+</ul>
+<h3>当前内容一览</h3>
+<ul>
+<li>74 张龙裔职业卡牌（均带独立卡图）、127 张财宝卡（105 张重设计 + 22 张保留旧效果）、11 件专属遗物、4 种专属药水</li>
+<li>三形态变身：半龙人 → 半人半龙 → 红龙</li>
+<li>龙炎体系（灼烧 / 焚烧 / 爆裂 / 穿透）、飞行、临时血量、财宝堆与藏宝库</li>
+<li>中 / 英文本地化；适配默认公开版 v0.111.1 与 Public-beta v0.115.0</li>
+<li>多人模式：财宝能量、藏宝库与战斗财宝堆按玩家独立，联机双方需使用相同 Mod 版本</li>
+</ul>
+<hr />
+<h2>二、新伙伴 zib11：他做了哪些贡献</h2>
+<p><img class="zoomable" loading="lazy" alt="PART 2 · 共同开发者 zib11" src="images/section-zib11.png" /></p>
+<p>从 v0.9.2 开始，龙裔 Mod 迎来了一位新的共同开发者——<strong>zib11</strong>（GitHub：<a href="https://github.com/zib11">@zib11</a>）。</p>
+<p>他在自己的分支 <code>dev/zib11</code> 上完成了 v0.9.2 的视觉更新，并通过 Pull Request #1 提交合并：改动 45 个文件、+1230 / -74，已经过代码审核与实机测试，现已合并进主分支 <code>main</code>。这次更新几乎全部是「看得见」的升级，下面逐项介绍。</p>
+<p><img class="zoomable" loading="lazy" alt="共同开发者 zib11 贡献一览" src="images/zib11-contributions.png" /></p>
+<h3>1. 三形态 2D 骨骼立绘动画</h3>
+<p>以前龙裔的三形态立绘是一张静态贴图，待机时靠整体缩放/浮动来表现呼吸感。zib11 把立绘改造成了 <strong>2D 骨骼动画</strong>：</p>
+<ul>
+<li>将三个形态的立绘拆分重制为 <strong>37 张可动部件 PNG</strong>：阶段 0 半龙人 10 块、阶段 1 半人半龙 14 块、阶段 2 红龙 13 块（头、颈、躯干、双翼、四肢、尾巴、腹部火焰等）；</li>
+<li>为每个形态配置了骨骼层级、旋转/缩放通道与待机动作：待机时身体呼吸起伏、尾巴摆动、手臂与头部轻微晃动、火焰部件跳动；</li>
+<li>支持 <strong>攻击 / 施法 / 受击 / 格挡 / 变身 / 死亡 / 受击闪光</strong> 等关键动作，由骨骼动作驱动，不再是整体平移；</li>
+<li>如果骨骼资源加载失败，会自动回退到原来的静态贴图，不影响正常游戏。</li>
+</ul>
+<p><img class="zoomable" loading="lazy" alt="红龙形态 2D 骨骼拆件" src="images/rig-parts-showcase.png" /></p>
+<blockquote>
+<p><strong>【实机截图占位 · 骨骼立绘 4】</strong>
+建议截图：战斗中的龙裔待机画面，最好三个阶段（半龙人 / 半人半龙 / 红龙）各截一张，或者录一段几秒的动图 / 视频展示骨骼待机动画。</p>
+<p><strong>【实机截图占位 · 骨骼动作 5】</strong>
+建议截图：攻击、施法或受击瞬间的骨骼动作（可以连续截 2 张对比姿势变化；变身瞬间的形态切换画面也很适合）。</p>
+</blockquote>
+<h3>2. 吐息与地面火焰特效</h3>
+<p>zib11 还重写了龙裔攻击时的火焰表现：</p>
+<ul>
+<li>吐息不再是单一贴图，而是由纯代码实时绘制的<strong>火焰射流 + 烟雾 + 火星</strong>组成，不使用外部贴图；</li>
+<li>攻击时从龙口位置向外喷出，重攻击 / 红龙形态（阶段 2）的吐息更强烈；</li>
+<li>地面会短暂残留<strong>地面火焰</strong>，火舌与烟雾随即消散。</li>
+</ul>
+<blockquote>
+<p><strong>【实机截图占位 · 吐息特效 6】</strong>
+建议截图 / 录制：阶段 1 与阶段 2 攻击时的吐息瞬间，连续截 2–3 张，或录屏做成 GIF / 视频放在专栏里，效果最直观。</p>
+<p><strong>【实机截图占位 · 地面火焰 7】</strong>
+建议截图：攻击结束后地面余火与烟雾残留的画面。</p>
+</blockquote>
+<h3>3. 图标更新</h3>
+<ul>
+<li>重绘了初始牌「凝神蓄能」的卡面插画（640×480）；</li>
+<li>重绘了灼烧 Buff 的状态图标（128×128），统一成红金火焰风格。</li>
+</ul>
+<p><img class="zoomable" loading="lazy" alt="凝神蓄能卡面（zib11 重绘）" src="images/cards/DRAGONBORN_GATHER_ENERGY.png" /></p>
+<p><img class="zoomable" loading="lazy" alt="灼烧 Buff 图标（zib11 重绘）" src="images/icons/dragon_burn_power.png" /></p>
+<blockquote>
+<p><strong>【实机截图占位 · 图标 8】</strong>
+建议截图：游戏内「凝神蓄能」卡牌在手中的样子，以及敌人状态栏上的灼烧 Buff 图标（可以放在同一张图里）。</p>
+</blockquote>
+<h3>4. 双版本兼容补丁</h3>
+<p>除视觉内容外，zib11 还把 <code>ModifyHpLostBeforeOstyLate</code> 的处理从固定 override 改成按参数个数动态挂载的 Harmony 补丁（5 参数对应 v0.111.1，6 参数对应 v0.115.0），同时把 override 改名为 <code>ComputeHpLossBeforeOstyLate</code>，让龙裔在默认公开版和 Public-beta 两个版本上都能正常加载。</p>
+<h3>5. 协作方式</h3>
+<p>这次合作也顺便把龙裔 Mod 的协作流程搭了起来：仓库新增了 <code>dev/zib11</code> 开发分支、开放 Write 协作权限，并约定了「同步主分支 → 各自分支开发 → 提交 PR → 审核与实机测试 → 合并主分支」的流程。以后再有新内容，大家也可以在 GitHub 上看到完整的提交记录和合并请求。</p>
+<p>再次感谢 <strong>zib11</strong> 为龙裔 Mod 带来的骨骼立绘动画、吐息特效、新图标和双版本兼容补丁！也感谢每一位在评论区、Issues 里反馈问题、提建议和帮忙测试的玩家。</p>
+<hr />
+<h2>三、结语与反馈</h2>
+<p>从 v0.6.8 到现在，龙裔 Mod 的内容和表现都在一点点长起来：</p>
+<ul>
+<li>财宝流从「一个想法」变成了有独立财宝堆、127 张财宝卡、完整怪物卡面与红龙军团背景的完整流派；</li>
+<li>职业卡池重构成了 74 张带独立卡图、龙炎/灼烧/变身/飞行/财宝多体系并存的角色；</li>
+<li>双版本兼容与联机同步逐步补齐；</li>
+<li>最新合并的 v0.9.2 则让三形态立绘有了真正的动态表现。</li>
+</ul>
+<p><strong>v0.9.2 目前已合并至 GitHub 主分支</strong>，后续会同步更新到 Steam 创意工坊（版本号与更新说明会同步修改）。如果测试中你发现了骨骼动画、吐息特效或任何数值、联机相关的问题，欢迎在 GitHub Issues 或创意工坊评论区反馈，反馈时尽量附上：</p>
+<ul>
+<li>触发问题的具体操作 / 卡牌 / 怪物；</li>
+<li><code>godot.log</code> 中带有 <code>[DragonbornMod]</code> 的日志片段；</li>
+<li>界面或表现问题的截图（如果是动画/特效问题，录屏最好）。</li>
+</ul>
+<p>祝大家玩得开心，我们下次更新再见！</p>
+<hr />
+<p><em>本 Mod 为同人作品，与 Mega Crit 官方无关；《杀戮尖塔 2》相关素材与商标归原权利方所有，仅用于学习交流。</em></p>
+  </article>
+
+  <footer class="article-footer">
+    <a class="btn btn-primary" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858114081" target="_blank" rel="noopener">Steam 创意工坊</a>
+    <a class="btn" href="https://github.com/liaoyaonline/sts2-liaoya-dragonborn" target="_blank" rel="noopener">GitHub 源码</a>
+    <a class="btn btn-ghost" href="index.html">返回宣传首页</a>
+  </footer>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="index.html">宣传首页</a>
+      <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858114081" target="_blank" rel="noopener">Steam 创意工坊</a>
+      <a href="https://github.com/liaoyaonline/sts2-liaoya-dragonborn" target="_blank" rel="noopener">GitHub 源码</a>
+      <a href="https://github.com/liaoyaonline/sts2-liaoya-dragonborn/issues" target="_blank" rel="noopener">问题反馈</a>
+    </div>
+    <p>本 Mod 为同人作品，与 Mega Crit 官方无关；《杀戮尖塔 2》相关素材与商标归原权利方所有，仅用于学习交流。</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="close" aria-label="关闭">×</button>
+  <img src="" alt="">
+</div>
+<script src="assets/script.js"></script>
+</body>
+</html>
